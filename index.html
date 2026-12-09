@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Pixel Dog</title>
+
+<style>
+body {
+  background: #fff0d9;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 15px;
+}
+.game {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 400px;
+  margin: auto;
+}
+h1 { color: #593b2b; }
+#dog {
+  animation: dogMove 1.2s ease-in-out infinite;
+  @keyframes dogMove {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: 280px;
+  object-fit: contain;
+  margin: 0;
+  position: relative;
+  left: 0;
+  animation: walk 12s linear infinite;
+}
+  @keyframes walk {
+  0% {
+    left: 0;
+    transform: translateY(0) scaleX(1);
+  }
+  25% {
+    left: 25px;
+    transform: translateY(-8px) scaleX(1);
+  }
+  50% {
+    left: 100px;
+    transform: translateY(0) scaleX(-1);
+  }
+  75% {
+    left: 25px;
+    transform: translateY(-8px) scaleX(-1);
+  }
+  100% {
+    left: 0;
+    transform: translateY(0) scaleX(1);
+  }
+  }
+  
+  }
+.stats {
+  text-align: left;
+  max-width: 280px;
+  margin: 15px auto;
+}
+.bar {
+  background: #eee;
+  height: 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.fill {
+  height: 100%;
+  transition: width .3s;
+}
+button {
+  padding: 12px;
+  margin: 5px;
+  border: none;
+  border-radius: 12px;
+  background: #ffb45c;
+  font-size: 16px;
+}
+#message { font-size: 18px; }
+</style>
+</head>
+
+<body>
+<div class="game">
+<h1>🐶 judo</h1>
+
+<img id="dog" src="assets/dog-happy.png" alt="My dog" onclick="bark()">
+
+<p id="message">Hello! Let's play!</p>
+
+<div class="stats">
+<p>🍖 Hunger: <span id="hunger">20</span></p>
+<div class="bar"><div class="fill" id="hungerBar" style="background:#e8a04d"></div></div>
+
+<p>⚡ Energy: <span id="energy">80</span></p>
+<div class="bar"><div class="fill" id="energyBar" style="background:#68bce0"></div></div>
+
+<p>❤️ Happiness: <span id="happy">80</span></p>
+<div class="bar"><div class="fill" id="happyBar" style="background:#ed82a1"></div></div>
+</div>
+
+<button onclick="feed()">🍖 Feed</button>
+<button onclick="play()">🎾 Play</button>
+<button onclick="sleep()">💤 Sleep</button>
+<button onclick="surprise()">😲 Surprise</button>
+<button onclick="confused()">🤔 Confused</button>
+
+</div>
+
+<script>
+let hunger = 20;
+let energy = 80;
+let happiness = 80;
+  function bark() {
+    let sound = new Audio("assets/dog-bark.mp3");
+    sound.play();
+  }
+
+function emotion(name, message) {
+  document.getElementById("dog").src =
+    "assets/dog-" + name + ".png";
+  document.getElementById("message").textContent = message;
+}
+
+function update() {
+  document.getElementById("hunger").textContent = hunger;
+  document.getElementById("energy").textContent = energy;
+  document.getElementById("happy").textContent = happiness;
+
+  document.getElementById("hungerBar").style.width = hunger + "%";
+  document.getElementById("energyBar").style.width = energy + "%";
+  document.getElementById("happyBar").style.width = happiness + "%";
+
+  if (hunger >= 80) {
+    emotion("sad", "I'm hungry! Please feed me!");
+  } else if (energy <= 20) {
+    emotion("sad", "I'm sleepy! Please let me rest!");
+  } else if (happiness <= 20) {
+    emotion("sad", "I'm feeling lonely!");
+  }
+}
+
+function feed() {
+  hunger = Math.max(0, hunger - 20);
+  happiness = Math.min(100, happiness + 5);
+  emotion("happy", "Yummy! Thank you!");
+  update();
+}
+
+function play() {
+  if (energy < 20) {
+    emotion("sad", "I'm too tired to play!");
+    return;
+  }
+  energy = Math.max(0, energy - 15);
+  happiness = Math.min(100, happiness + 15);
+  hunger = Math.min(100, hunger + 5);
+  emotion("happy", "Yay! That was fun!");
+  update();
+}
+
+function sleep() {
+  energy = Math.min(100, energy + 30);
+  emotion("happy", "Zzz... I feel refreshed!");
+  update();
+}
+
+function surprise() {
+  emotion("surprised", "Testing surprise image!");
+}
+
+function confused() {
+  emotion("confused", "Hmm... What is happening? 🤔");
+}
+
+setInterval(function() {
+  hunger = Math.min(100, hunger + 2);
+  energy = Math.max(0, energy - 1);
+  happiness = Math.max(0, happiness - 1);
+  update();
+}, 10000);
+
+update();
+</script>
+</body>
+</html>
+
